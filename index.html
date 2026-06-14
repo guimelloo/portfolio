@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio van Guilherme de Melo Negromonte — webdeveloper en UX/UI ontwerper." />
+  <title>Guilherme de Melo Negromonte — Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Ga naar hoofdinhoud</a>
+
+  <header>
+    <nav aria-label="Hoofdnavigatie">
+      <a class="nav-logo" href="index.html" aria-current="page">GMN</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu openen">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="nav-links" id="navMenu" role="list">
+        <li><a href="#about">Over mij</a></li>
+        <li><a href="#projects">Projecten</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Webdeveloper & UX Designer</p>
+        <h1 id="hero-heading">Hallo, ik ben<br>Guilherme</h1>
+        <p class="hero-subtitle">
+          Ik bouw toegankelijke, responsieve websites die er goed uitzien
+          én voor iedereen goed werken.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary">Bekijk mijn werk</a>
+          <a href="#contact" class="btn btn-secondary">Neem contact op</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVER MIJ -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <p class="section-label">Over mij</p>
+        <div class="about-grid">
+          <div class="about-text">
+            <h2 id="about-heading" class="section-title">Wie ben ik?</h2>
+            <p>
+              Ik ben Guilherme de Melo Negromonte, een student webdevelopment met
+              een passie voor het maken van digitale ervaringen die intuïtief en
+              toegankelijk zijn.
+            </p>
+            <p>
+              Mijn aanpak begint altijd bij de gebruiker: wat hebben zij nodig en
+              hoe kan design en technologie dat zo soepel mogelijk ondersteunen?
+              Ik werk van schets tot werkende code.
+            </p>
+            <div class="about-skills" role="list" aria-label="Vaardigheden">
+              <span class="skill-tag" role="listitem">HTML5</span>
+              <span class="skill-tag" role="listitem">CSS3</span>
+              <span class="skill-tag" role="listitem">TypeScript</span>
+              <span class="skill-tag" role="listitem">Figma</span>
+              <span class="skill-tag" role="listitem">UX Design</span>
+              <span class="skill-tag" role="listitem">Toegankelijkheid</span>
+            </div>
+          </div>
+          <div class="about-image" role="img" aria-label="Foto van Guilherme de Melo Negromonte">
+            Foto
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTEN -->
+    <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+      <div class="section-inner">
+        <p class="section-label">Mijn werk</p>
+        <h2 id="projects-heading" class="section-title">Projecten</h2>
+        <div class="projects-grid">
+
+          <a href="project.html" class="project-card" aria-label="Near-Me — CLI restaurant zoeker — meer lezen">
+            <div class="project-thumb" role="img" aria-label="Near-Me project preview">Preview</div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">OpenStreetMap</span>
+              </div>
+              <h3>Near-Me</h3>
+              <p>CLI-app die restaurants in de buurt zoekt via OpenStreetMap Nominatim + Overpass API.</p>
+              <span class="project-link">Bekijk project →</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/guimelloo/Gfitness" class="project-card" target="_blank" rel="noopener noreferrer" aria-label="Gfitness — Full-stack fitnessapp — GitHub openen">
+            <div class="project-thumb" role="img" aria-label="Gfitness project preview">Preview</div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">Vercel</span>
+                <span class="project-tag">Docker</span>
+              </div>
+              <h3>Gfitness</h3>
+              <p>Full-stack fitnessapplicatie met een TypeScript backend (Vercel) en mobiele client.</p>
+              <span class="project-link">GitHub →</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/guimelloo/StudentHelp" class="project-card" target="_blank" rel="noopener noreferrer" aria-label="StudentHelp — Full-stack CLI scaffold — GitHub openen">
+            <div class="project-thumb" role="img" aria-label="StudentHelp project preview">Preview</div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">NestJS</span>
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">Docker</span>
+              </div>
+              <h3>StudentHelp</h3>
+              <p>CLI-tool die met één commando een complete NestJS + Next.js + PostgreSQL stack opzet.</p>
+              <span class="project-link">GitHub →</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <p class="section-label">Contact</p>
+        <h2 id="contact-heading" class="section-title" style="text-align:center;">Laten we praten</h2>
+        <div class="contact-box">
+          <p>
+            Heb je een vraag, een samenwerkingsidee, of wil je gewoon kennismaken?
+            Stuur me een e-mail — ik reageer binnen 48 uur.
+          </p>
+          <a href="mailto:guilhermedemelonegromonte@gmail.com" class="btn btn-primary">
+            E-mail sturen
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      &copy; <span id="footerYear"></span> Guilherme de Melo Negromonte &mdash;
+      <a href="mailto:guilhermedemelonegromonte@gmail.com">guilhermedemelonegromonte@gmail.com</a>
+    </p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Near-Me — een CLI-applicatie die restaurants in de buurt zoekt via OpenStreetMap. Projectpagina van Guilherme de Melo Negromonte." />
+  <title>Near-Me — Guilherme de Melo Negromonte</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Skip link voor toetsenbordgebruikers (a11y) -->
+  <a class="skip-link" href="#main-content">Ga naar hoofdinhoud</a>
+
+  <!-- Leesvoortgangsbalk -->
+  <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Leesvoortgang" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- HEADER -->
+  <header>
+    <nav aria-label="Hoofdnavigatie">
+      <a class="nav-logo" href="index.html">GMN</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu openen">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="nav-links" id="navMenu" role="list">
+        <li><a href="index.html#about">Over mij</a></li>
+        <li><a href="index.html#projects">Projecten</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" aria-label="Kruimelpad">
+    <div class="breadcrumb-inner">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <a href="index.html#projects">Projecten</a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span aria-current="page">Near-Me</span>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- PROJECT HERO -->
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="project-hero-inner">
+        <div class="project-hero-meta">
+          <span class="badge">CLI Tool</span>
+          <span class="badge">TypeScript</span>
+          <span style="font-size:0.82rem;color:var(--text-muted);">2025</span>
+        </div>
+        <h1 id="project-title">Near-Me</h1>
+        <p class="project-hero-lead">
+          Een interactieve CLI-applicatie die restaurants in de buurt zoekt op basis van
+          een stad, adres of straatnaam — gebouwd met TypeScript en de OpenStreetMap API's
+          (Nominatim + Overpass).
+        </p>
+        <div class="project-hero-actions">
+          <a href="#project-overview" class="btn btn-primary">Bekijk project</a>
+          <a href="https://github.com/guimelloo/near-me" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            GitHub
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVER IMAGE -->
+    <div class="project-cover">
+      <div class="project-cover-inner">
+        <div class="project-cover-img" role="img" aria-label="Screenshot van de Near-Me CLI-interface in de terminal">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT BODY: TABS + SIDEBAR -->
+    <div class="project-layout">
+      <div class="project-layout-inner">
+
+        <!-- TABS (functionaliteit via TypeScript) -->
+        <article id="project-overview" aria-label="Projectinhoud">
+          <div class="tabs">
+            <ul class="tab-list" role="tablist" aria-label="Projectsecties">
+              <li role="presentation">
+                <button class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview">
+                  Overzicht
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="tab-btn" role="tab" id="tab-process" aria-selected="false" aria-controls="panel-process">
+                  Proces
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="tab-btn" role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery">
+                  Galerij
+                </button>
+              </li>
+            </ul>
+
+            <!-- TAB: OVERZICHT -->
+            <div class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="project-content">
+                <h2>Wat is Near-Me?</h2>
+                <p>
+                  Near-Me is een interactieve command-line applicatie geschreven in TypeScript
+                  die restaurants in de buurt opzoekt op basis van een locatiezoekopdracht —
+                  een stad, adres of straatnaam. Het project is gebouwd als oefening in het
+                  werken met externe API's en geospatiale berekeningen, zonder gebruik te
+                  maken van betaalde services.
+                </p>
+                <p>
+                  De applicatie gebruikt uitsluitend open-source data van OpenStreetMap via
+                  twee API's: <strong>Nominatim</strong> voor geocoding (tekst naar
+                  coördinaten) en <strong>Overpass API</strong> voor het ophalen van
+                  restaurantgegevens binnen een straal van 3 kilometer.
+                </p>
+
+                <h2>Kernfunctionaliteiten</h2>
+                <ul>
+                  <li>Zoeken op stad, adres of straatnaam via vrije tekst</li>
+                  <li>Precieze afstandsberekening tot elk resultaat (Geolib)</li>
+                  <li>Gedetailleerde restaurantinfo: adres, telefoon, e-mail, website, keuken</li>
+                  <li>Interactieve navigatie met pijltoetsen in de terminal (Prompts)</li>
+                  <li>Visuele feedback met spinners (Ora) en gekleurde output (Chalk)</li>
+                  <li>Maximaal 10 resultaten binnen 3000 meter</li>
+                </ul>
+
+                <h2>Technische aanpak</h2>
+                <p>
+                  De applicatie is volledig in TypeScript geschreven en gebruikt
+                  <strong>Commander.js</strong> als CLI-framework. Axios verzorgt de
+                  HTTP-verzoeken naar de OpenStreetMap-API's. Geocoder zet de tekstinvoer om
+                  naar GPS-coördinaten, waarna Geolib de Haversine-formule toepast om de
+                  exacte afstand in meters te berekenen.
+                </p>
+                <p>
+                  Het project maakt gebruik van een <code>Makefile</code> voor automatische
+                  build-taken en is geconfigureerd met een strikte <code>tsconfig.json</code>.
+                  De codestructuur is bewust klein gehouden: twee kernbestanden
+                  (<code>cli.ts</code> en <code>restaurants.ts</code>) met duidelijke
+                  verantwoordelijkheden.
+                </p>
+              </div>
+            </div>
+
+            <!-- TAB: PROCES -->
+            <div class="tab-panel" id="panel-process" role="tabpanel" aria-labelledby="tab-process" hidden>
+              <div class="project-content">
+                <h2>Aanleiding</h2>
+                <p>
+                  Het idee ontstond uit een praktisch probleem: ik wilde snel een restaurant
+                  in de buurt vinden zonder een app te openen, in te loggen of advertenties
+                  weg te klikken. Een CLI-commando leek de snelste oplossing. Tegelijkertijd
+                  was het een kans om meer te leren over het werken met externe API's en
+                  geospatiale berekeningen in TypeScript.
+                </p>
+
+                <h2>Keuze voor OpenStreetMap</h2>
+                <p>
+                  De eerste overweging was Google Places API, maar die vereist een betaalde
+                  API-sleutel met een creditcard. OpenStreetMap biedt gratis, open data via
+                  Nominatim en Overpass API. Het nadeel is dat de datakwaliteit per regio
+                  verschilt — in stedelijke gebieden zijn de resultaten uitstekend, op het
+                  platteland minder volledig.
+                </p>
+                <p>
+                  Dit is een bewuste trade-off: het project blijft volledig open-source en
+                  gratis te gebruiken.
+                </p>
+
+                <h2>Technische uitdagingen</h2>
+                <p>
+                  De grootste uitdaging was de Overpass API-query optimaliseren. Een naieve
+                  query voor alle restaurants in een grote stad haalt duizenden resultaten op
+                  en is traag. De oplossing: een cirkelquery op basis van exacte GPS-coördinaten
+                  met een vaste straal van 3000 meter en een harde limiet van 10 resultaten.
+                </p>
+                <p>
+                  De interactieve terminal-UI (pijltoetsnavigatie) was nieuw voor mij.
+                  De <code>prompts</code>-library abstraheert de complexiteit van
+                  toetsenbordinput in Node.js, maar vereiste zorgvuldige typering in
+                  TypeScript om type-fouten te vermijden.
+                </p>
+
+                <h2>Reflectie</h2>
+                <p>
+                  Dit project leerde mij om met externe API-limieten en onbetrouwbare data
+                  om te gaan. Niet elke locatie heeft een telefoonnummer of website in
+                  OpenStreetMap — de code moet gracieus omgaan met ontbrekende velden. Dat
+                  leidde tot een bewust ontwerp van de output: alleen beschikbare velden
+                  worden getoond.
+                </p>
+              </div>
+            </div>
+
+            <!-- TAB: GALERIJ (met lightbox via TypeScript) -->
+            <div class="tab-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" hidden>
+              <div class="project-content">
+                <h2>Schermafbeeldingen</h2>
+                <p>Klik op een afbeelding om deze te vergroten. Vervang de placeholders door echte terminal-screenshots.</p>
+              </div>
+
+              <div class="gallery" id="gallery" role="list">
+                <div class="gallery-item" role="listitem" tabindex="0" data-index="0"
+                     aria-label="Screenshot 1: Zoekresultaten in de terminal openen">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="12" rx="2"/><path d="M7 8h10M7 11h6"/>
+                  </svg>
+                  <div class="gallery-overlay" aria-hidden="true">&#128269;</div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0" data-index="1"
+                     aria-label="Screenshot 2: Interactief selectiemenu openen">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4" aria-hidden="true">
+                    <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                  <div class="gallery-overlay" aria-hidden="true">&#128269;</div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0" data-index="2"
+                     aria-label="Screenshot 3: Restaurantdetails weergave openen">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4" aria-hidden="true">
+                    <path d="M3 3h18M3 9h18M3 15h12"/>
+                  </svg>
+                  <div class="gallery-overlay" aria-hidden="true">&#128269;</div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0" data-index="3"
+                     aria-label="Screenshot 4: Laadspinner tijdens API-aanroep openen">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+                  </svg>
+                  <div class="gallery-overlay" aria-hidden="true">&#128269;</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside aria-label="Projectdetails">
+          <div class="project-sidebar">
+            <div class="sidebar-card">
+              <h3>Projectinfo</h3>
+              <ul class="meta-list" role="list">
+                <li>
+                  <span class="meta-label">Jaar</span>
+                  <span class="meta-value">2025</span>
+                </li>
+                <li>
+                  <span class="meta-label">Type</span>
+                  <span class="meta-value">Persoonlijk project</span>
+                </li>
+                <li>
+                  <span class="meta-label">Rol</span>
+                  <span class="meta-value">Sole developer</span>
+                </li>
+                <li>
+                  <span class="meta-label">Platform</span>
+                  <span class="meta-value">Node.js CLI</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <h3>Technologieën</h3>
+              <div class="tech-chips" role="list">
+                <span class="tech-chip" role="listitem">TypeScript</span>
+                <span class="tech-chip" role="listitem">Node.js</span>
+                <span class="tech-chip" role="listitem">Commander.js</span>
+                <span class="tech-chip" role="listitem">Axios</span>
+                <span class="tech-chip" role="listitem">Nominatim API</span>
+                <span class="tech-chip" role="listitem">Overpass API</span>
+                <span class="tech-chip" role="listitem">Geolib</span>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <h3>Links</h3>
+              <div class="sidebar-links">
+                <a href="https://github.com/guimelloo/near-me" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                  GitHub bekijken
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- LIGHTBOX (gevuld via TypeScript) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Afbeelding bekijken" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Lightbox sluiten">&#x2715;</button>
+      <div class="lightbox-img" id="lightboxImg" role="img" aria-label=""></div>
+      <div class="lightbox-body">
+        <p class="lightbox-title" id="lightboxTitle"></p>
+        <p class="lightbox-desc" id="lightboxDesc"></p>
+        <div class="lightbox-nav">
+          <button id="lightboxPrev" aria-label="Vorige afbeelding">&#8592; Vorige</button>
+          <button id="lightboxNext" aria-label="Volgende afbeelding">Volgende &#8594;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      &copy; <span id="footerYear"></span> Guilherme de Melo Negromonte &mdash;
+      <a href="mailto:guilhermedemelonegromonte@gmail.com">guilhermedemelonegromonte@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- TypeScript gecompileerd naar JS -->
+  <script src="main.js"></script>
+</body>
+</html>
